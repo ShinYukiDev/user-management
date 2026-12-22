@@ -1,15 +1,3 @@
-<!--
-Sync Impact Report:
-- Version change: 0.0.0 (未制定) → 1.0.0
-- Modified principles: 該当なし（プレースホルダーの初期憲章を置換）
-- Added sections: I. シンプルな設計、II. 保守性、III. コード品質、
-  IV. テスト品質、V. セキュリティ、VI. UI/UX、VII. ドキュメントと運用可能性、
-  保守・運用ドキュメント、開発ワークフローとレビューゲート
-- Removed sections: 該当なし
-- Follow-up TODOs: なし
-- Note: このコメントはコミット前に削除することを推奨する。
--->
-
 # user-management Constitution
 
 ## Core Principles
