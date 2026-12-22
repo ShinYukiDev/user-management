@@ -1,50 +1,146 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 1.2.0 -> 1.2.1
+- Modified principles: III. コード品質
+- Added sections: none
+- Removed sections: none
+- Follow-up TODOs: none
+-->
+
+# user-management Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. シンプルな設計
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+小規模なアプリケーションとして、シンプルで理解しやすく、変更しやすい設計とコードを維持する。
+必要以上の複雑さ、抽象化、新しいライブラリまたは設計パターンを導入しない。
+新しいライブラリや設計パターンは、解決する具体的な課題と導入理由を説明できる場合に限り採用する。
+複雑さの判断では、解決する具体的な課題、導入コスト、検討した代替案、保守負荷、
+変更時の影響範囲を比較する。比較してより単純な案が要件を満たす場合は、そちらを採用する。
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**根拠**: 将来の機能追加と保守を容易にするには、理解可能な最小構成を維持する必要がある。
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. 保守性
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+クラス、モジュール、メソッドの責務を明確にし、UI、業務処理、データアクセスを分離する。
+読みやすい命名と既存コードの規約を優先し、重複や過剰な実装を避ける。
+変更箇所は局所化し、無関係な箇所を同時に修正しない。
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**根拠**: 責務と変更境界を明確にすると、影響範囲を限定しやすくなる。
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. コード品質
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+読みやすく理解しやすいコードを優先し、適切な命名を行う。
+重複コードは、理解しやすさを損なわない範囲で削減する。
+プロジェクトが管理するクラス、メソッド、関数のコメントは日本語で記述し、
+必要に応じて XML コメントまたは docstring を使用する。
+コード以外のコメントも、不要なものを残さず、必要な意図を簡潔に記述する。
+生成コード、設定ファイル、外部ライブラリ由来コードには、
+管理者が意図的に補足する場合を除き、本コメント規則を適用しない。
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**根拠**: 一貫した可読性と日本語の説明により、レビューと保守を効率化する。
+
+### IV. テスト品質
+
+変更前にテスト対象と検証レベルを特定し、テストマトリクスに以下を記載する。
+
+- 正常系、異常系、境界値、および既存機能への回帰影響。
+- 必須のユニットテスト、統合テスト、E2Eテストと実行コマンド。
+- 実行環境、テストデータ、外部依存の扱い、失敗時に確認する箇所。
+重要な業務処理にはユニットテスト、統合テスト、E2Eテストを作成する。
+レビューではテストマトリクスと実行結果を確認し、失敗または未実行の必須テストがある場合、
+承認済み例外記録と補償策がなければ実装完了としない。
+
+**根拠**: テストは仕様との整合性と既存機能の安全な継続を検証する品質ゲートである。
+
+### V. セキュリティ
+
+すべてのユーザー入力を用途に応じて検証する。
+データベース操作には、入力値の安全な取り扱いとパラメータ化または同等の安全な方法を使用する。
+エラー情報、内部情報、秘密情報を不用意に外部へ公開しない。
+認証、認可、秘密情報、ログ、エラー処理に関する変更はセキュリティ影響をレビューする。
+セキュリティ影響を伴う変更では、脅威、攻撃面、保護対象、想定する悪用経路を特定し、
+認証・認可テスト、秘密情報のスキャン、依存関係の監査を、変更前またはレビュー時に実施する。
+
+**根拠**: 安全な入力処理と情報管理は、利用者と運用データを保護する基本要件である。
+
+### VI. UI/UX
+
+はじめて利用するユーザーでも直感的に操作できる画面と文言を提供する。
+操作結果、検証エラー、システムエラーを分かりやすく表示する。
+ユーザーの目的達成に不要な画面遷移、操作、入力を増やさない。
+ユーザー操作を提供する画面では、キーボード操作、十分なコントラスト、
+スクリーンリーダーで識別可能なラベルまたは代替テキストを最低要件として確認する。
+
+**根拠**: 明確なフィードバックと短い操作手順は、誤操作と学習コストを減らす。
+
+### VII. ドキュメントと運用可能性
+
+Spec Kit が生成する仕様、設計、タスクに加え、人間が保守・運用するために必要なドキュメントを作成する。
+作成・更新するドキュメントは必ず日本語で記述する。
+実装に合わせて仕様、設計、テスト、保守手順、運用手順を最新に保つ。
+コードだけでは分かりにくい前提、制約、設計判断、運用上の注意点を記録する。
+ドキュメントには対象読者と目的を必ず記載する。
+前提、手順、確認方法、失敗時の対応は、対象機能または運用の変更を安全に実行するために必要な場合に記載する。
+コマンド、設定例、期待される結果は、再現可能な手順に含める。
+影響を伴う手順にはロールバック手順を記載する。
+
+**根拠**: 仕様と運用情報を最新かつ一貫させることで、将来の変更を安全に実行できる。
+
+## 保守・運用ドキュメント
+
+以下のドキュメントは、対象機能や運用に必要なものを選択して作成し、不要なものは作成しない。
+
+- プロジェクト概要: 目的、対象、機能、構成、外部連携、技術スタック。
+- 開発手順: セットアップ、ビルド、テスト、規約、ローカル実行、トラブルシューティング。
+- 保守手順: 主要コンポーネント、責務、データ、設定、処理フロー、設計判断、
+  変更時の確認箇所。
+- 運用手順: 起動・停止、デプロイ、設定変更、バックアップ、復旧、監視、
+  障害対応、責任範囲。
+- セキュリティ運用: 認証・認可、秘密情報、証明書、トークン、更新、アクセス権限。
+
+すべてのドキュメントは、対象読者と目的を含める。
+前提、手順、確認方法、失敗時の対応は、対象機能または運用を安全に実行するために必要な項目だけを記載する。
+影響を伴う手順には、ロールバック手順を含める。
+
+## 開発ワークフローとレビューゲート
+
+- 仕様作成ではユーザー価値、スコープ、受入基準、エッジケースを明確にする。
+- 技術設計では責務分離、データ、依存関係、セキュリティ、テスト戦略を明確にする。
+- タスク分解では、独立して検証可能なタスクと依存関係を定義する。
+- 実装では、本憲章の原則と適用する仕様・設計に準拠する。
+- レビューでは、原則違反、テスト不足、ドキュメント不足、セキュリティリスク、
+  過剰な複雑さを確認する。
+- 原則に違反する設計または実装を採用する場合、理由、代替案、影響、復帰条件を記録する。
+- 判断に迷う場合は、複雑さよりもシンプルさと保守性を優先する。
+
+## 例外記録
+
+原則またはレビューゲートの例外は、仕様、設計、タスク、または専用の決定記録に記録する。
+例外記録には、対象原則、例外理由、検討した代替案、影響範囲、補償策、
+承認者、承認日、有効期限、復帰条件、再評価方法を含める。
+例外はレビューで承認し、有効期限までに再評価するか解消する。
+承認済み例外だけがテストゲート、原則遵守ゲートのいずれかの失敗を緩和できる。
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+本憲章は他の慣行、仕様、レビュー基準に優先する。
+憲章の変更提案には変更理由、影響範囲、対象原則、移行方法、復帰方法を含める。
+変更提案を作成し、プロジェクトレビューで承認し、承認記録を憲章と変更履歴に残した後、
+適用する。承認者は提案者以外の責任者を含める。
+原則、ガバナンス、運用ルールを追加・削除・再定義する場合は、
+移行計画と過去の成果物への適用範囲を明示する。
+憲章を改訂したら、バージョン、採択日、改訂日、変更理由、承認記録を同期する。
+改訂履歴には、旧バージョン、新バージョン、改訂日、変更理由、承認記録への参照を残す。
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+バージョンはセマンティックバージョニングに従う。
+
+- MAJOR: 原則またはガバナンスの後方互換性のない削除・再定義。
+- MINOR: 原則・セクションの追加または実質的なガイダンス拡張。
+- PATCH: 説明の明確化、表現の修正、意味を変えない改善。
+
+仕様作成、技術設計、タスク分解、実装、レビューの各フェーズで本憲章への準拠を確認する。
+レビューは、原則違反を指摘するだけでなく、具体的な修正案または例外記録を要求する。
+
+**Version**: 1.2.1 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-22
